@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f73">
+  <title>MediTrack - Smart Medicine &amp; Health Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" href="#dashboard" aria-label="MediTrack home">
+        <span class="brand-icon" aria-hidden="true">+</span>
+        <span>MediTrack</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard">Overview</a>
+        <a class="nav-link" href="#profile">Profile</a>
+        <a class="nav-link" href="#medicines">Medicines</a>
+        <a class="nav-link" href="#blood-pressure">Blood pressure</a>
+        <a class="nav-link" href="#glucose">Glucose</a>
+        <a class="nav-link" href="#drug-info">Drug info</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section id="dashboard" class="hero-section">
+      <div>
+        <p class="eyebrow">Your health, thoughtfully organized</p>
+        <h1 id="welcomeHeading">Welcome to MediTrack</h1>
+        <p class="hero-description">
+          Keep your medicine schedule and personal health readings together in one calm, simple dashboard.
+        </p>
+      </div>
+      <div class="hero-badge" aria-hidden="true">🩺</div>
+    </section>
+
+    <section id="profile" class="profile-layout" aria-labelledby="profileTitle">
+      <article class="panel profile-summary">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Your details</p>
+            <h2 id="profileTitle">Health Profile</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">👤</span>
+        </div>
+        <div id="profileDisplay" class="profile-display"></div>
+        <p class="context-note">Profile details provide context only; they do not make health interpretations or readings automatically accurate.</p>
+      </article>
+
+      <article class="panel profile-form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Personalize your dashboard</p>
+            <h2 id="profileFormTitle">Set up your profile</h2>
+          </div>
+        </div>
+        <form id="profileForm" class="field-grid" novalidate>
+          <div class="form-group">
+            <label for="profileName">Name</label>
+            <input id="profileName" name="name" type="text" maxlength="60" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="profileGender">Gender</label>
+            <select id="profileGender" name="gender" required>
+              <option value="">Select</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+              <option value="Another identity">Another identity</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="profileAge">Age (years)</label>
+            <input id="profileAge" name="age" type="number" min="1" max="120" inputmode="numeric" required>
+          </div>
+          <div class="form-group">
+            <label for="profileWeight">Weight (kg)</label>
+            <input id="profileWeight" name="weight" type="number" min="1" max="500" step="0.1" inputmode="decimal" required>
+          </div>
+          <div class="form-group">
+            <label for="profileHeight">Height (cm)</label>
+            <input id="profileHeight" name="height" type="number" min="30" max="260" step="0.1" inputmode="decimal" required>
+          </div>
+          <div class="form-submit">
+            <p id="profileMessage" class="form-message" role="status"></p>
+            <button type="submit" class="primary-button">Save profile</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <section class="stats-grid" aria-label="Medicine statistics">
+      <article class="stat-card stat-total">
+        <div class="stat-icon" aria-hidden="true">💊</div>
+        <div><p>Total Medicines</p><strong id="totalCount">0</strong></div>
+      </article>
+      <article class="stat-card stat-pending">
+        <div class="stat-icon" aria-hidden="true">⏰</div>
+        <div><p>Pending Medicines</p><strong id="pendingCount">0</strong></div>
+      </article>
+      <article class="stat-card stat-completed">
+        <div class="stat-icon" aria-hidden="true">✅</div>
+        <div><p>Completed Medicines</p><strong id="completedCount">0</strong></div>
+      </article>
+    </section>
+
+    <section id="medicines" class="content-grid medicine-grid">
+      <article class="panel add-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">Quick entry</p><h2>Add Medicine</h2></div>
+          <span class="heading-icon" aria-hidden="true">➕</span>
+        </div>
+        <form id="medicineForm" novalidate>
+          <div class="form-group">
+            <label for="medicineName">Medicine name</label>
+            <input type="text" id="medicineName" placeholder="e.g. Paracetamol" maxlength="60" required>
+          </div>
+          <div class="form-group">
+            <label for="dosage">Dosage</label>
+            <input type="text" id="dosage" placeholder="e.g. 500 mg" maxlength="40" required>
+          </div>
+          <div class="form-group">
+            <label for="reminderTime">Reminder time</label>
+            <input type="time" id="reminderTime" required>
+          </div>
+          <p id="formMessage" class="form-message" role="alert"></p>
+          <button type="submit" class="primary-button">Add Medicine</button>
+        </form>
+      </article>
+
+      <article class="panel medicines-panel">
+        <div class="panel-heading medicine-heading">
+          <div><p class="section-kicker">Your list</p><h2>My Medicines</h2></div>
+          <div class="search-box">
+            <label for="medicineSearch" class="sr-only">Search medicines</label>
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="medicineSearch" placeholder="Search medicine">
+          </div>
+        </div>
+        <div id="medicineList" class="medicine-list"></div>
+      </article>
+    </section>
+
+    <section id="schedule" class="panel schedule-panel">
+      <div class="panel-heading">
+        <div><p class="section-kicker">Coming up</p><h2>Daily Medicine Schedule</h2></div>
+        <span class="heading-icon" aria-hidden="true">🗓️</span>
+      </div>
+      <div id="scheduleList" class="schedule-list"></div>
+    </section>
+
+    <section id="blood-pressure" class="tracker-section" aria-labelledby="bpTitle">
+      <div class="section-title-row">
+        <div><p class="section-kicker">Personal health log</p><h2 id="bpTitle">Blood Pressure Tracker</h2></div>
+        <span class="heading-icon" aria-hidden="true">💗</span>
+      </div>
+      <div class="tracker-top-grid">
+        <article class="panel tracker-form-panel">
+          <h3>Add a BP reading</h3>
+          <form id="bpForm" novalidate>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="bpSystolic">Systolic (mmHg)</label>
+                <input id="bpSystolic" type="number" min="50" max="300" inputmode="numeric" placeholder="e.g. 120" required>
+              </div>
+              <div class="form-group">
+                <label for="bpDiastolic">Diastolic (mmHg)</label>
+                <input id="bpDiastolic" type="number" min="30" max="200" inputmode="numeric" placeholder="e.g. 80" required>
+              </div>
+              <div class="form-group">
+                <label for="bpDate">Measurement date</label>
+                <input id="bpDate" type="date" required>
+              </div>
+              <div class="form-group">
+                <label for="bpTime">Measurement time</label>
+                <input id="bpTime" type="time" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bpNotes">Notes <span class="optional-label">(optional)</span></label>
+              <textarea id="bpNotes" rows="2" maxlength="240" placeholder="Anything you'd like to remember"></textarea>
+            </div>
+            <p id="bpMessage" class="form-message" role="alert"></p>
+            <button type="submit" class="primary-button">Save BP reading</button>
+          </form>
+        </article>
+        <article class="panel latest-card" aria-live="polite">
+          <p class="section-kicker">Most recent</p>
+          <h3>Latest reading</h3>
+          <div id="latestBp" class="latest-reading"></div>
+        </article>
+      </div>
+      <article class="panel chart-panel">
+        <div class="panel-heading chart-heading">
+          <div><p class="section-kicker">Reading trends</p><h3>Blood Pressure Over Time</h3></div>
+          <label class="filter-label" for="bpFilter">Show
+            <select id="bpFilter" class="filter-select">
+              <option value="week">Weekly</option>
+              <option value="month">Monthly</option>
+              <option value="all">All time</option>
+            </select>
+          </label>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="bpChart" role="img" aria-label="Date-wise systolic and diastolic blood pressure chart"></canvas>
+        </div>
+        <div class="chart-legend"><span><i class="legend-dot systolic-dot"></i>Systolic</span><span><i class="legend-dot diastolic-dot"></i>Diastolic</span></div>
+        <p class="medical-note">Adult reference categories are shown as general context only. AHA categories: normal (&lt;120 and &lt;80), elevated (120–129 and &lt;80), stage 1 (130–139 or 80–89), stage 2 (≥140 or ≥90), and crisis (&gt;180 and/or &gt;120). Classification depends on clinical context and repeated, properly taken readings; one reading cannot diagnose hypertension. Seek urgent medical guidance for concerning symptoms or very high readings.</p>
+      </article>
+      <article class="panel history-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">Saved measurements</p><h3>Blood Pressure History</h3></div>
+          <span id="bpResultCount" class="record-count"></span>
+        </div>
+        <div id="bpHistory" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <section id="glucose" class="tracker-section" aria-labelledby="glucoseTitle">
+      <div class="section-title-row">
+        <div><p class="section-kicker">Personal health log</p><h2 id="glucoseTitle">Glucose Tracker</h2></div>
+        <span class="heading-icon glucose-icon" aria-hidden="true">🩸</span>
+      </div>
+      <div class="tracker-top-grid">
+        <article class="panel tracker-form-panel">
+          <h3>Add a glucose reading</h3>
+          <form id="glucoseForm" novalidate>
+            <div class="field-grid">
+              <div class="form-group">
+                <label for="glucoseValue">Glucose value (mg/dL)</label>
+                <input id="glucoseValue" type="number" min="1" max="2000" step="0.1" inputmode="decimal" placeholder="e.g. 100" required>
+              </div>
+              <div class="form-group">
+                <label for="glucoseType">Reading type</label>
+                <select id="glucoseType" required>
+                  <option value="">Select type</option>
+                  <option>Fasting</option>
+                  <option>Before Meal</option>
+                  <option>2 Hours After Meal</option>
+                  <option>Random</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="glucoseDate">Measurement date</label>
+                <input id="glucoseDate" type="date" required>
+              </div>
+              <div class="form-group">
+                <label for="glucoseTime">Measurement time</label>
+                <input id="glucoseTime" type="time" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="glucoseNotes">Notes <span class="optional-label">(optional)</span></label>
+              <textarea id="glucoseNotes" rows="2" maxlength="240" placeholder="Anything you'd like to remember"></textarea>
+            </div>
+            <p id="glucoseMessage" class="form-message" role="alert"></p>
+            <button type="submit" class="primary-button">Save glucose reading</button>
+          </form>
+        </article>
+        <article class="panel latest-card glucose-latest" aria-live="polite">
+          <p class="section-kicker">Most recent</p>
+          <h3>Latest reading</h3>
+          <div id="latestGlucose" class="latest-reading"></div>
+        </article>
+      </div>
+      <article class="panel chart-panel">
+        <div class="panel-heading chart-heading">
+          <div><p class="section-kicker">Reading trends</p><h3>Glucose Over Time</h3></div>
+          <label class="filter-label" for="glucoseFilter">Show
+            <select id="glucoseFilter" class="filter-select">
+              <option value="week">Weekly</option>
+              <option value="month">Monthly</option>
+              <option value="all">All time</option>
+            </select>
+          </label>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="glucoseChart" role="img" aria-label="Date-wise glucose readings chart"></canvas>
+        </div>
+        <div class="chart-legend"><span><i class="legend-dot glucose-dot"></i>Glucose (mg/dL)</span></div>
+        <p class="medical-note">Glucose targets vary by person, test type, meal timing, and clinical context. This log does not diagnose a condition or replace your clinician's guidance.</p>
+      </article>
+      <article class="panel history-panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">Saved measurements</p><h3>Glucose History</h3></div>
+          <span id="glucoseResultCount" class="record-count"></span>
+        </div>
+        <div id="glucoseHistory" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <section id="drug-info" class="panel drug-panel">
+      <div class="panel-heading">
+        <div><p class="section-kicker">India medicine search</p><h2>Search the PMBJP Catalog</h2></div>
+        <span class="heading-icon" aria-hidden="true">🔎</span>
+      </div>
+      <p class="catalog-description">
+        Search for a medicine in the official Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP) catalog.
+        The catalog is limited to its listed products, not every medicine sold in India.
+      </p>
+      <form id="indiaSearchForm" class="drug-search" novalidate>
+        <label for="indiaMedicineSearch" class="sr-only">Search the PMBJP medicine catalog</label>
+        <input type="search" id="indiaMedicineSearch" placeholder="Enter a medicine name or ingredient">
+        <button type="submit" class="primary-button">Find in catalog</button>
+      </form>
+      <p id="indiaSearchStatus" class="drug-status" role="status"></p>
+      <div id="indiaCatalogResults" class="drug-results"></div>
+      <p class="medical-note catalog-note">
+        Catalog listings are product information, not personalized recommendations. Check the listing for
+        manufacturer and labeled strength (for example, 500 mg) where provided; strength is not an instruction
+        for how much to take. Ask a qualified healthcare professional about treatment and dosing.
+      </p>
+
+      <div class="secondary-search">
+        <div class="panel-heading">
+          <div><p class="section-kicker">Supplementary source</p><h3>U.S. FDA Drug Label Lookup</h3></div>
+          <span class="heading-icon" aria-hidden="true">🇺🇸</span>
+        </div>
+        <p class="catalog-description">
+          openFDA labels may describe products submitted to the U.S. FDA; they do not establish availability
+          or approval in India.
+        </p>
+        <form id="drugSearchForm" class="drug-search" novalidate>
+          <label for="drugSearch" class="sr-only">Search medicine information</label>
+          <input type="search" id="drugSearch" placeholder="Search a medicine, e.g. aspirin">
+          <button type="submit" class="primary-button">Search</button>
+        </form>
+        <p id="drugStatus" class="drug-status" role="status"></p>
+        <div id="drugResults" class="drug-results"></div>
+        <p class="disclaimer">Educational disclaimer: Medicine information is not a substitute for professional medical advice. Always consult a qualified healthcare professional before taking or changing medicine.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
